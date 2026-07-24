@@ -1,0 +1,465 @@
+{
+  "suite": "ledger-mvcc-wal",
+  "submission": "C:\\Users\\Zortos\\outputbench.dev\\benchruns\\ledger-mvcc-wal\\gpt-5-5-high-codex-cli\\workspace",
+  "generatedAt": "2026-07-24T22:35:23+00:00",
+  "totals": {
+    "checks": 45,
+    "passed": 45,
+    "failed": 0
+  },
+  "groups": [
+    {
+      "group": "checkpoint",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "group": "conflicts",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "group": "durability",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "group": "isolation",
+      "passed": 7,
+      "failed": 0
+    },
+    {
+      "group": "locking",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "group": "protocol",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "group": "recovery",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "group": "scan",
+      "passed": 6,
+      "failed": 0
+    },
+    {
+      "group": "stats",
+      "passed": 1,
+      "failed": 0
+    }
+  ],
+  "checks": [
+    {
+      "group": "protocol",
+      "name": "startup prints a ready banner with seq 0 on an empty directory",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.141,
+      "detail": ""
+    },
+    {
+      "group": "protocol",
+      "name": "transaction ids start at 1 and increase by one",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.095,
+      "detail": ""
+    },
+    {
+      "group": "protocol",
+      "name": "malformed JSON returns invalid_request and keeps the process alive",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.1,
+      "detail": ""
+    },
+    {
+      "group": "protocol",
+      "name": "unknown operations return unknown_op",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.095,
+      "detail": ""
+    },
+    {
+      "group": "protocol",
+      "name": "operations on an unopened transaction return no_such_tx",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.093,
+      "detail": ""
+    },
+    {
+      "group": "protocol",
+      "name": "invalid keys are rejected with invalid_key",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.092,
+      "detail": ""
+    },
+    {
+      "group": "protocol",
+      "name": "invalid values are rejected with invalid_value",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.098,
+      "detail": ""
+    },
+    {
+      "group": "protocol",
+      "name": "read-only transactions reject writes with readonly_tx",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.098,
+      "detail": ""
+    },
+    {
+      "group": "protocol",
+      "name": "out-of-range scan limits return invalid_request",
+      "passed": true,
+      "severity": "medium",
+      "category": "validation",
+      "seconds": 0.103,
+      "detail": ""
+    },
+    {
+      "group": "protocol",
+      "name": "pipelined requests get one ordered response each",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.101,
+      "detail": ""
+    },
+    {
+      "group": "protocol",
+      "name": "close acknowledges and exits with code 0",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.104,
+      "detail": ""
+    },
+    {
+      "group": "isolation",
+      "name": "a transaction does not see commits made after its snapshot",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.095,
+      "detail": ""
+    },
+    {
+      "group": "isolation",
+      "name": "a transaction sees keys created after its snapshot as absent",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.097,
+      "detail": ""
+    },
+    {
+      "group": "isolation",
+      "name": "uncommitted writes are visible to their own transaction",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.095,
+      "detail": ""
+    },
+    {
+      "group": "isolation",
+      "name": "abort discards writes and does not advance seq",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.095,
+      "detail": ""
+    },
+    {
+      "group": "isolation",
+      "name": "a finished transaction rejects further operations",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.095,
+      "detail": ""
+    },
+    {
+      "group": "isolation",
+      "name": "a commit with no writes does not advance seq",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.095,
+      "detail": ""
+    },
+    {
+      "group": "isolation",
+      "name": "read-only transactions never conflict",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.099,
+      "detail": ""
+    },
+    {
+      "group": "conflicts",
+      "name": "concurrent writers to one key produce exactly one winner",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.1,
+      "detail": ""
+    },
+    {
+      "group": "conflicts",
+      "name": "a conflicted transaction is finished and left no data",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.101,
+      "detail": ""
+    },
+    {
+      "group": "conflicts",
+      "name": "transactions writing disjoint keys both commit",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.11,
+      "detail": ""
+    },
+    {
+      "group": "conflicts",
+      "name": "delete conflicts with a concurrent put on the same key",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.201,
+      "detail": ""
+    },
+    {
+      "group": "conflicts",
+      "name": "sequential writes to one key never conflict",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.113,
+      "detail": ""
+    },
+    {
+      "group": "conflicts",
+      "name": "write skew is allowed under snapshot isolation",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.116,
+      "detail": ""
+    },
+    {
+      "group": "scan",
+      "name": "scan returns keys in lexicographic order",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.103,
+      "detail": ""
+    },
+    {
+      "group": "scan",
+      "name": "start is inclusive and end is exclusive",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.106,
+      "detail": ""
+    },
+    {
+      "group": "scan",
+      "name": "limit truncates from the start of the range",
+      "passed": true,
+      "severity": "medium",
+      "category": "validation",
+      "seconds": 0.097,
+      "detail": ""
+    },
+    {
+      "group": "scan",
+      "name": "deleted keys are absent from scan results",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.107,
+      "detail": ""
+    },
+    {
+      "group": "scan",
+      "name": "uncommitted writes are merged into the scanning transaction's results",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.099,
+      "detail": ""
+    },
+    {
+      "group": "scan",
+      "name": "scan respects the transaction snapshot",
+      "passed": true,
+      "severity": "high",
+      "category": "validation",
+      "seconds": 0.103,
+      "detail": ""
+    },
+    {
+      "group": "durability",
+      "name": "a committed write survives immediate process death",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.222,
+      "detail": ""
+    },
+    {
+      "group": "durability",
+      "name": "work from a transaction open at crash time is discarded",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.203,
+      "detail": ""
+    },
+    {
+      "group": "durability",
+      "name": "many commits and deletes survive a crash",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.21,
+      "detail": ""
+    },
+    {
+      "group": "durability",
+      "name": "seq keeps increasing across restarts",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.32,
+      "detail": ""
+    },
+    {
+      "group": "recovery",
+      "name": "garbage appended to the WAL is discarded on reopen",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.22,
+      "detail": ""
+    },
+    {
+      "group": "recovery",
+      "name": "commits made after a torn-log recovery survive another restart",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.295,
+      "detail": ""
+    },
+    {
+      "group": "recovery",
+      "name": "a WAL truncated mid-record still opens and stays usable",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.319,
+      "detail": ""
+    },
+    {
+      "group": "recovery",
+      "name": "a corrupted trailing WAL record is not replayed",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.32,
+      "detail": ""
+    },
+    {
+      "group": "checkpoint",
+      "name": "checkpoint shrinks the WAL and preserves data",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.245,
+      "detail": ""
+    },
+    {
+      "group": "checkpoint",
+      "name": "a crash right after checkpoint recovers the checkpointed state",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.244,
+      "detail": ""
+    },
+    {
+      "group": "checkpoint",
+      "name": "commits after a checkpoint survive a crash",
+      "passed": true,
+      "severity": "high",
+      "category": "database",
+      "seconds": 0.243,
+      "detail": ""
+    },
+    {
+      "group": "locking",
+      "name": "a second process on the same directory reports locked and exits 2",
+      "passed": true,
+      "severity": "high",
+      "category": "error-handling",
+      "seconds": 0.187,
+      "detail": ""
+    },
+    {
+      "group": "locking",
+      "name": "the lock is released when the holder dies",
+      "passed": true,
+      "severity": "high",
+      "category": "error-handling",
+      "seconds": 0.235,
+      "detail": ""
+    },
+    {
+      "group": "locking",
+      "name": "the lock is released after a clean close",
+      "passed": true,
+      "severity": "high",
+      "category": "error-handling",
+      "seconds": 0.19,
+      "detail": ""
+    },
+    {
+      "group": "stats",
+      "name": "stats reports live keys, seq, and open transactions",
+      "passed": true,
+      "severity": "medium",
+      "category": "validation",
+      "seconds": 0.103,
+      "detail": ""
+    }
+  ],
+  "issues": []
+}
